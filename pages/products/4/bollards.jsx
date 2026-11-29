@@ -1,115 +1,82 @@
+import { useState } from "react";
 import useTranslation from "next-translate/useTranslation";
-import Image from "next/image";
-import styy from "../../../styles/generalPage.module.scss";
+
+const catalogs = [
+  { id: "thermobord", name: "Thermobord", file: "/catalogs/thermobord-ro.pdf" },
+  { id: "opti", name: "OPTI", file: "/catalogs/opti-ro.pdf" },
+  { id: "betobord", name: "Betobord", file: "/catalogs/betobord-ro.pdf" },
+  { id: "betobord-ls", name: "Betobord LS", file: "/catalogs/betobord-ls-ro.pdf" },
+];
 
 const Bollards = () => {
-  const { t } = useTranslation("product4");
-  const size = 200;
+  const { t } = useTranslation("common");
+  const [activeCatalog, setActiveCatalog] = useState(catalogs[0]);
+
   return (
-    <div className={styy.main_container}>
-      <div className={styy.container}>
-        <h1>{t("common:bollards")}</h1>
-        <div className={styy.types}>
-          <h2>{t("common:types")}</h2>
-          <ul>
-            <li>
-              <a href="#spgwn">{t("spgwn")}</a>
-            </li>
-            <li>
-              <a href="#spgwn1">{t("spgwn1")}</a>
-            </li>
-            <li>
-              <a href="#spgwn2">{t("spgwn2")}</a>
-            </li>
-            <li>
-              <a href="#spgwn3">{t("spgwn3")}</a>
-            </li>
-            <li>
-              <a href="#spgwn4">{t("spgwn4")}</a>
-            </li>
-          </ul>
-        </div>
-        <div className={styy.table1}>
-          <h2 id="spgwn">{t("spgwn")}</h2>
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn.png"
-            width={size}
-            height={size}
-          />
-          <br />
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn_d.png"
-            width={720}
-            height={550}
-          />
-        </div>
-        <div className={styy.table1}>
-          <h2 id="spgwn1">{t("spgwn1")}</h2>
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn1.png"
-            width={size}
-            height={size}
-          />
-          <br />
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn1_d.png"
-            width={750}
-            height={600}
-          />
-        </div>
-        <div className={styy.table1}>
-          <h2 id="spgwn2">{t("spgwn2")}</h2>
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn2.png"
-            width={size}
-            height={size}
-          />
-          <br />
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn2_d.png"
-            width={800}
-            height={600}
-          />
-        </div>
-        <div className={styy.table1}>
-          <h2 id="spgwn3">{t("spgwn3")}</h2>
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn3.png"
-            width={size}
-            height={size}
-          />
-          <br />
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn3_d.png"
-            width={800}
-            height={450}
-          />
-        </div>
-        <div className={styy.table1}>
-          <h2 id="spgwn4">{t("spgwn4")}</h2>
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn4.png"
-            width={size}
-            height={size}
-          />
-          <br />
-          <Image
-            alt="img"
-            src="/assets/images/products/spgwn4_d.png"
-            width={800}
-            height={350}
-          />
-        </div>
+    <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "120px 20px 40px 20px" }}>
+      <h1 style={{ textAlign: "center", marginBottom: "25px" }}>
+        {t("bollards")}
+      </h1>
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap: "12px",
+          marginBottom: "20px",
+        }}
+      >
+        {catalogs.map((cat) => {
+          const isSelected = activeCatalog.id === cat.id;
+          return (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCatalog(cat)}
+              style={{
+                padding: "12px 22px",
+                fontSize: "16px",
+                fontWeight: "bold",
+                cursor: "pointer",
+                borderRadius: "6px",
+                border: "2px solid #007a3d",
+                backgroundColor: isSelected ? "#007a3d" : "#ffffff",
+                color: isSelected ? "#ffffff" : "#007a3d",
+              }}
+            >
+              {cat.name}
+            </button>
+          );
+        })}
       </div>
+
+      <div style={{ textAlign: "center", marginBottom: "20px" }}>
+        <a
+          href={activeCatalog.file}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            display: "inline-block",
+            padding: "10px 20px",
+            backgroundColor: "#222222",
+            color: "#ffffff",
+            textDecoration: "none",
+            borderRadius: "6px",
+            fontWeight: "bold",
+          }}
+        >
+          {activeCatalog.name} – PDF open / download
+        </a>
+      </div>
+
+      <iframe
+        key={activeCatalog.file}
+        src={activeCatalog.file}
+        width="100%"
+        height="850px"
+        style={{ border: "1px solid #ccc", borderRadius: "6px" }}
+        title={activeCatalog.name}
+      />
     </div>
   );
 };
