@@ -7,4 +7,7 @@ const nextTranslate = require("next-translate");
 
 module.exports = {
   ...nextTranslate(),
+  images: {
+    unoptimized: true,
+  },
 };
