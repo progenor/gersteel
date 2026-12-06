@@ -1,142 +1,128 @@
-import { useState } from "react";
 import Link from "next/link";
 import sty from "../styles/home.module.scss";
-
-import { BsFillArrowRightCircleFill } from "react-icons";
-
 import useTranslation from "next-translate/useTranslation";
 
 function HomeComp() {
-  const { t, lang } = useTranslation("common");
+  const { t } = useTranslation("common");
+  const { t: tHome } = useTranslation("home");
+
   return (
-    <div className={sty.home_cont} id="home">
-      <BoxContainer
-        title={t("prestestingSteelSpringWires")}
-        img="/assets/images/wires.png"
-        multiple={true}
-      >
-        <li>
-          <br />
-        </li>
-        <li style={{ marginLeft: "-80%" }}>
-          <Link href="/products/1/pcstrands">{t("pcStrands")}</Link>
-        </li>
-        <li style={{ marginLeft: "-28px" }}>
-          <Link href="/products/1/pcwires">{t("pcWires")}</Link>
-        </li>
-        <li style={{ marginLeft: "-10px" }}>
-          <Link href="/products/1/springwires">{t("springWires")}</Link>
-        </li>
-      </BoxContainer>
-      <BoxContainer
-        title={t("corrugatedPipesAndDucts")}
-        img="/assets/images/corrugated_pipe.png"
-        multiple={true}
-      >
-        <li style={{ marginLeft: "-120px" }}>
-          <Link href="/products/5/rccp">{t("roundCorrugatedCavityPipes")}</Link>
-        </li>
-        <li style={{ marginLeft: "-84px" }}>
-          <Link href="/products/5/rlw">{t("roundLongitudinallyWelded")}</Link>
-        </li>
-        <li style={{ marginLeft: "-48px" }}>
-          <Link href="/products/5/rcp">{t("rectengualrCavityPipes")}</Link>
-        </li>
-        <li style={{ marginLeft: "-17px" }}>
-          {" "}
-          <Link href="/products/5/shs">{t("shutteringSystems")}</Link>
-        </li>
-        <li style={{ marginLeft: "12px" }}>
-          <Link href="/products/5/vft">{t("voidFormingTubess")}</Link>
-        </li>
-      </BoxContainer>
+    <>
+      <section className={sty.hero} id="home">
+        <div className={sty.heroOverlay} />
+        <div className={sty.heroContent}>
+          <p className={sty.eyebrow}>{tHome("heroEyebrow")}</p>
+          <h1>{tHome("heroTitle")}</h1>
+          <p className={sty.heroText}>{tHome("heroText")}</p>
+          <div className={sty.heroActions}>
+            <a className={sty.primaryAction} href="#products">
+              {tHome("viewProducts")}
+              <span aria-hidden="true">→</span>
+            </a>
+            <Link className={sty.secondaryAction} href="/Contact">
+              {t("contact")}
+            </Link>
+          </div>
+        </div>
+      </section>
 
-      <BoxContainer
-        title={t("concretePlasticSpacers")}
-        img="/assets/images/conc_plas_spacer.png"
-        go="/3/concspacers"
-      />
-      <BoxContainer
-        title={t("pvcSheatsAndLeveling")}
-        img="/assets/images/pvcSheat.png"
-        multiple={true}
-      >
-        <li>
-          <br />
-        </li>
+      <section className={sty.productsSection} id="products">
+        <div className={sty.sectionHeading}>
+          <div>
+            <p className={sty.eyebrowDark}>{tHome("catalogEyebrow")}</p>
+            <h2>{tHome("catalogTitle")}</h2>
+          </div>
+          <p>{tHome("catalogText")}</p>
+        </div>
 
-        <li style={{ marginLeft: "-60px" }}>
-          <Link href="/products/6/pvcsheets">{t("pvcSheats")}</Link>
-        </li>
-        <li style={{ marginLeft: "-20px" }}>
-          <Link href="/products/6/lps">{t("levelingPlasticSpacers")}</Link>
-        </li>
-        <li style={{ marginLeft: "10px" }}>
-          <Link href="/products/6/lpss">
-            {t("levelingPlasticSpacers") + " 2"}
-          </Link>
-        </li>
-      </BoxContainer>
-      <BoxContainer
-        title={t("steelGrindingBalls")}
-        img="/assets/images/balls.png"
-        go="/7/grindingballs"
-      />
-      <BoxContainer
-        title={t("pfoils")}
-        img="/assets/images/pfoil.png"
-        go="/2/pfoil"
-      />
-
-      <BoxContainer
-        title={t("postTensioning")}
-        img="/assets/images/pt.png"
-        go="/8/pt"
-      />
-      <BoxContainer
-        title={t("bollards")}
-        img="/assets/images/ballards.png"
-        go="/4/bollards"
-      />
-    </div>
+        <div className={sty.productGrid}>
+          <ProductCard
+            title={t("prestestingSteelSpringWires")}
+            img="/assets/images/wires.png"
+            links={[
+              ["/products/1/pcstrands", t("pcStrands")],
+              ["/products/1/pcwires", t("pcWires")],
+              ["/products/1/springwires", t("springWires")],
+            ]}
+          />
+          <ProductCard
+            title={t("corrugatedPipesAndDucts")}
+            img="/assets/images/corrugated_pipe.png"
+            links={[
+              ["/products/5/rccp", t("roundCorrugatedCavityPipes")],
+              ["/products/5/rlw", t("roundLongitudinallyWelded")],
+              ["/products/5/rcp", t("rectengualrCavityPipes")],
+              ["/products/5/shs", t("shutteringSystems")],
+              ["/products/5/vft", t("voidFormingTubess")],
+            ]}
+          />
+          <ProductCard
+            title={t("concretePlasticSpacers")}
+            img="/assets/images/conc_plas_spacer.png"
+            href="/products/3/concspacers"
+          />
+          <ProductCard
+            title={t("pvcSheatsAndLeveling")}
+            img="/assets/images/pvcSheat.png"
+            links={[
+              ["/products/6/pvcsheets", t("pvcSheats")],
+              ["/products/6/lps", t("levelingPlasticSpacers")],
+              ["/products/6/lpss", `${t("levelingPlasticSpacers")} 2`],
+            ]}
+          />
+          <ProductCard
+            title={t("steelGrindingBalls")}
+            img="/assets/images/balls.png"
+            href="/products/7/grindingballs"
+          />
+          <ProductCard
+            title={t("pfoils")}
+            img="/assets/images/pfoil.png"
+            href="/products/2/pfoil"
+          />
+          <ProductCard
+            title={t("postTensioning")}
+            img="/assets/images/pt.png"
+            href="/products/8/pt"
+          />
+          <ProductCard
+            title={t("bollards")}
+            img="/assets/images/ballards.png"
+            href="/products/4/bollards"
+          />
+        </div>
+      </section>
+    </>
   );
 }
 
-function BoxContainer({ children, title, img, multiple, go }) {
-  const { t, lang } = useTranslation();
-  const [isOpen, setisOpen] = useState(false);
+function ProductCard({ title, img, href, links }) {
+  const { t } = useTranslation("common");
+
   return (
-    <>
-      {multiple ? (
-        <>
-          <div
-            className={sty.box_container}
-            onClick={() => {
-              setisOpen(!isOpen);
-            }}
-            id="home"
-          >
-            <h1>{title}</h1>
-            <img src={img} alt="" />
-            <ul>{children}</ul>
+    <article className={sty.productCard}>
+      <div className={sty.cardImage}>
+        <img src={img} alt="" />
+      </div>
+      <div className={sty.cardBody}>
+        <h3>{title}</h3>
+        {links ? (
+          <div className={sty.cardLinks}>
+            {links.map(([link, label]) => (
+              <Link href={link} key={link}>
+                {label}
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
           </div>
-        </>
-      ) : (
-        <div
-          className={sty.box_container}
-          id="home"
-          onClick={() => {
-            setisOpen(!isOpen);
-          }}
-        >
-          <h1>{title}</h1>
-          <img src={img} alt="" />
-          <p style={{ top: "18vh" }} className={sty.readMore}>
-            <Link href={`/products${go}`}>{t("common:read_more")}</Link>
-          </p>
-        </div>
-      )}
-    </>
+        ) : (
+          <Link className={sty.cardCta} href={href}>
+            {t("read_more")}
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </div>
+    </article>
   );
 }
 
