@@ -80,7 +80,7 @@ const ImgBox = ({ img, title, text }) => {
         <div className={sty.front_cont}>
           <Image
             src={`/assets/images/products${img}`}
-            layout="fill"
+            fill
             className={sty.IMG}
             alt={title}
           />

@@ -53,20 +53,20 @@ const Navbar = () => {
                   <div className=" flex">
                     <img src="/assets/svgs/ro.svg" alt="romaninan flag" />
                     <Link href={router.asPath} locale="ro">
-                      <a>Română</a>
+                      Română
                     </Link>
                   </div>
                   <div>
                     <img src="/assets/svgs/hu.svg" alt="hungarian" />
                     <Link href={router.asPath} locale="hu">
-                      <a>Magyar</a>
+                      Magyar
                     </Link>
                   </div>
 
                   <div>
                     <img src="/assets/svgs/en.svg" alt="uk flag" />
                     <Link href={router.asPath} locale="en">
-                      <a>English</a>
+                      English
                     </Link>
                   </div>
                 </div>

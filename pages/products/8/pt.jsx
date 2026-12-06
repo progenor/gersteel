@@ -16,22 +16,22 @@ const PcStrands = () => {
             <div>
               <Image
                 src="/assets/images/products/pt1.png"
-                layout="responsive"
                 width={370}
                 height={200}
                 alt="post tensioning"
                 className={sty.img}
+                style={{ width: "100%", height: "auto" }}
               />
             </div>
             <p>{t("products_small:post_tensioning_desc")}</p>
             <div>
               <Image
                 src="/assets/images/products/pt2.png"
-                layout="responsive"
                 width={370}
                 height={200}
                 alt="post tensioning"
                 className={sty.img}
+                style={{ width: "100%", height: "auto" }}
               />
             </div>
           </div>

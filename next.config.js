@@ -1,13 +1,3 @@
-// /** @type {import('next').NextConfig} */
-// const nextConfig = {
-//   reactStrictMode: true,
-// };
+const nextTranslate = require("next-translate-plugin");
 
-const nextTranslate = require("next-translate");
-
-module.exports = {
-  ...nextTranslate(),
-  images: {
-    unoptimized: true,
-  },
-};
+module.exports = nextTranslate({}, { turbopack: true });

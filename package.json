@@ -2,26 +2,27 @@
   "name": "gersteel",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev -p 3500",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@emailjs/browser": "^3.7.0",
-    "next": "^12.1.6",
-    "next-translate": "^1.5.0",
-    "nextjs": "0.0.3",
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
+    "@emailjs/browser": "^5.0.3",
+    "next": "^16.5.0",
+    "next-translate": "^3.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-icons": "^5.7.0"
   },
   "devDependencies": {
-    "eslint": "8.18.0",
-    "eslint-config-next": "12.1.6",
-    "framer-motion": "^6.5.1",
-    "react-icons": "^4.4.0",
-    "react-intersection-observer": "^9.4.0",
-    "sass": "^1.54.3"
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.0",
+    "next-translate-plugin": "^3.2.0",
+    "sass": "^1.108.2"
   }
 }
