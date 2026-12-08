@@ -1,5 +1,8 @@
 {
-  "type7531": "Tipus 7531",
+  "type7531": "7531-es típusú sima cső",
+  "profiledTube": "Belül és kívül profilozott cső",
+  "openPdf": "PDF megnyitása új lapon",
+  "downloadPdf": "PDF letöltése",
   "rectangular": "Szögletes",
   "rectengular_desc": "A négyzet- vagy téglalap keresztmetszetű üreges csövet főleg az előregyártott betonelemgyártásban használják. A méretek és keresztmetszetek széles választéka optimális alkalmazást tesz lehetővé. A négyzet alakú üreges cső főként csak korlátozott betontakaró elemek esetén, vagy amikor járatokat vagy rögzítési pontokat határoznak meg, a megnövelt tűréstartomány további előnye mellett biztosítja a szükséges rugalmasságot.",
   "design": "Tervezés",
