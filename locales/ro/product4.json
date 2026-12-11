@@ -3,5 +3,15 @@
   "spgwn1": "Grilă rotundă din plastic cu plasă",
   "spgwn2": "Grilă rotundă din plastic cu plasă și arc",
   "spgwn3": "Sisteme anti-păsări din plastic pentru păsări",
-  "spgwn4": "Sisteme anti-păsări din cupru sau prevopsit"
+  "spgwn4": "Sisteme anti-păsări din cupru sau prevopsit",
+  "catalogEyebrow": "Sisteme de cofrare Bauhaus",
+  "catalogIntro": "Alegeți dintre cele patru cataloage de produse Bauhaus. Fiecare produs are un card dedicat.",
+  "catalogCount": "{{count}} cataloage de produse",
+  "catalogsEyebrow": "Gama de produse",
+  "chooseCatalog": "Alegeți un produs",
+  "catalogInstruction": "Toate cele patru cataloage sunt disponibile pe această pagină. Selectați un card pentru a vizualiza PDF-ul.",
+  "selectedCatalog": "Catalog selectat",
+  "viewCatalog": "Vizualizați catalogul",
+  "openCatalog": "Deschideți / descărcați catalogul",
+  "catalogPdf": "Catalog PDF"
 }

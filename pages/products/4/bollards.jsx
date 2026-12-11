@@ -1,5 +1,8 @@
 import { useState } from "react";
+import Image from "next/image";
+import { FiArrowUpRight, FiPackage } from "react-icons/fi";
 import useTranslation from "next-translate/useTranslation";
+import sty from "./bollards.module.scss";
 
 const catalogs = [
   { id: "thermobord", name: "Thermobord", file: "/catalogs/thermobord-ro.pdf" },
@@ -9,74 +12,98 @@ const catalogs = [
 ];
 
 const Bollards = () => {
-  const { t } = useTranslation("common");
+  const { t: tCommon } = useTranslation("common");
+  const { t } = useTranslation("product4");
   const [activeCatalog, setActiveCatalog] = useState(catalogs[0]);
 
   return (
-    <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "120px 20px 40px 20px" }}>
-      <h1 style={{ textAlign: "center", marginBottom: "25px" }}>
-        {t("bollards")}
-      </h1>
+    <div className={sty.page}>
+      <div className={sty.content}>
+        <header className={sty.hero}>
+          <div className={sty.heroCopy}>
+            <p className={sty.eyebrow}>{t("catalogEyebrow")}</p>
+            <h1>{tCommon("bollards")}</h1>
+            <p className={sty.intro}>{t("catalogIntro")}</p>
+            <div className={sty.catalogCount}>
+              <FiPackage aria-hidden="true" />
+              <span>{t("catalogCount", { count: catalogs.length })}</span>
+            </div>
+          </div>
+          <div className={sty.logoFrame}>
+            <Image
+              src="/assets/images/bauhaus_logo.png"
+              width={200}
+              height={200}
+              alt="Bauhaus"
+              priority
+            />
+          </div>
+        </header>
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          flexWrap: "wrap",
-          gap: "12px",
-          marginBottom: "20px",
-        }}
-      >
-        {catalogs.map((cat) => {
-          const isSelected = activeCatalog.id === cat.id;
-          return (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCatalog(cat)}
-              style={{
-                padding: "12px 22px",
-                fontSize: "16px",
-                fontWeight: "bold",
-                cursor: "pointer",
-                borderRadius: "6px",
-                border: "2px solid #007a3d",
-                backgroundColor: isSelected ? "#007a3d" : "#ffffff",
-                color: isSelected ? "#ffffff" : "#007a3d",
-              }}
+        <section className={sty.catalogSection} aria-labelledby="catalog-title">
+          <div className={sty.sectionHeading}>
+            <div>
+              <p className={sty.eyebrow}>{t("catalogsEyebrow")}</p>
+              <h2 id="catalog-title">{t("chooseCatalog")}</h2>
+            </div>
+            <p>{t("catalogInstruction")}</p>
+          </div>
+
+          <div className={sty.catalogGrid}>
+            {catalogs.map((catalog) => {
+              const isSelected = activeCatalog.id === catalog.id;
+
+              return (
+                <button
+                  className={`${sty.catalogCard} ${
+                    isSelected ? sty.selected : ""
+                  }`}
+                  key={catalog.id}
+                  type="button"
+                  onClick={() => setActiveCatalog(catalog)}
+                  aria-pressed={isSelected}
+                >
+                  <span className={sty.catalogIcon}>
+                    <FiPackage aria-hidden="true" />
+                  </span>
+                  <span className={sty.catalogName}>{catalog.name}</span>
+                  {isSelected ? (
+                    <span className={sty.selectedLabel}>
+                      {t("selectedCatalog")}
+                    </span>
+                  ) : (
+                    <span className={sty.cardHint}>{t("viewCatalog")}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className={sty.viewerSection} aria-label={activeCatalog.name}>
+          <div className={sty.viewerHeading}>
+            <div>
+              <p className={sty.eyebrow}>{t("selectedCatalog")}</p>
+              <h2>{activeCatalog.name}</h2>
+            </div>
+            <a
+              className={sty.downloadLink}
+              href={activeCatalog.file}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {cat.name}
-            </button>
-          );
-        })}
+              {t("openCatalog")}
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+          <iframe
+            key={activeCatalog.file}
+            className={sty.catalogViewer}
+            src={activeCatalog.file}
+            title={`${activeCatalog.name} – ${t("catalogPdf")}`}
+          />
+        </section>
       </div>
-
-      <div style={{ textAlign: "center", marginBottom: "20px" }}>
-        <a
-          href={activeCatalog.file}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: "inline-block",
-            padding: "10px 20px",
-            backgroundColor: "#222222",
-            color: "#ffffff",
-            textDecoration: "none",
-            borderRadius: "6px",
-            fontWeight: "bold",
-          }}
-        >
-          {activeCatalog.name} – PDF open / download
-        </a>
-      </div>
-
-      <iframe
-        key={activeCatalog.file}
-        src={activeCatalog.file}
-        width="100%"
-        height="850px"
-        style={{ border: "1px solid #ccc", borderRadius: "6px" }}
-        title={activeCatalog.name}
-      />
     </div>
   );
 };

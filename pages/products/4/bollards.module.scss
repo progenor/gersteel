@@ -1,0 +1,319 @@
+.page {
+  min-height: 100vh;
+  padding: 120px clamp(16px, 5vw, 72px) 72px;
+  background: #f2f6f3;
+}
+
+.content {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 40px;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid #dce7df;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #fff 20%, #edf5f0 100%);
+  box-shadow: 0 16px 44px rgba(27, 55, 39, 0.08);
+}
+
+.heroCopy {
+  max-width: 760px;
+
+  h1 {
+    margin: 0;
+    color: #17251d;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #006b38;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.intro {
+  max-width: 680px;
+  margin: 18px 0 24px;
+  color: #536258;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.7;
+}
+
+.catalogCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid #c8dfd0;
+  border-radius: 999px;
+  background: #e8f3ec;
+  color: #145d37;
+  font-size: 0.9rem;
+  font-weight: 750;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.logoFrame {
+  display: grid;
+  width: 220px;
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 12px;
+  border: 1px solid #edf0ed;
+  border-radius: 16px;
+  background: #fff;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.catalogSection {
+  margin-top: clamp(36px, 6vw, 64px);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+    color: #1d2a22;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    letter-spacing: -0.035em;
+  }
+
+  > p {
+    max-width: 460px;
+    margin: 0 0 3px;
+    color: #667269;
+    line-height: 1.6;
+  }
+}
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.catalogCard {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid #d6e0d9;
+  border-radius: 14px;
+  background: #fff;
+  color: #1d2a22;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #75a88a;
+    box-shadow: 0 12px 26px rgba(27, 55, 39, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #3c9870;
+    outline-offset: 3px;
+  }
+}
+
+.selected {
+  border-color: #087343;
+  background: #f5faf7;
+  box-shadow: inset 0 0 0 1px #087343, 0 8px 22px rgba(27, 55, 39, 0.08);
+}
+
+.catalogIcon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #e4f1e9;
+  color: #087343;
+
+  svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .selected & {
+    background: #087343;
+    color: #fff;
+  }
+}
+
+.catalogName {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.selectedLabel,
+.cardHint {
+  margin-top: 8px;
+  color: #087343;
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.cardHint {
+  color: #69766e;
+}
+
+.viewerSection {
+  margin-top: 36px;
+  overflow: hidden;
+  border: 1px solid #d6e0d9;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 34px rgba(27, 55, 39, 0.08);
+}
+
+.viewerHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  border-bottom: 1px solid #e4eae6;
+
+  .eyebrow {
+    margin-bottom: 5px;
+  }
+
+  h2 {
+    margin: 0;
+    color: #1d2a22;
+    font-size: clamp(1.25rem, 2vw, 1.7rem);
+  }
+}
+
+.downloadLink {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #087343;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 750;
+  transition: background-color 180ms ease;
+
+  &:hover {
+    background: #075d37;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #3c9870;
+    outline-offset: 3px;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.catalogViewer {
+  display: block;
+  width: 100%;
+  height: min(76vh, 780px);
+  min-height: 520px;
+  border: 0;
+  background: #f5f6f5;
+}
+
+@media (max-width: 900px) {
+  .catalogGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 104px 14px 40px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 24px;
+  }
+
+  .logoFrame {
+    grid-row: 1;
+    width: 112px;
+    border-radius: 12px;
+  }
+
+  .catalogGrid {
+    gap: 10px;
+  }
+
+  .catalogCard {
+    min-height: 164px;
+    padding: 15px;
+  }
+
+  .catalogName {
+    font-size: 1rem;
+  }
+
+  .viewerHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .catalogViewer {
+    height: 70vh;
+    min-height: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalogCard,
+  .downloadLink {
+    transition: none;
+  }
+}

@@ -3,5 +3,15 @@
   "spgwn1": "Round plastic grid with net",
   "spgwn2": "Round plastic grid with net and spring",
   "spgwn3": "Plastic bollard for birds",
-  "spgwn4": "Copper or pre-painted birdbollards"
+  "spgwn4": "Copper or pre-painted birdbollards",
+  "catalogEyebrow": "Bauhaus formwork systems",
+  "catalogIntro": "Choose from four Bauhaus product catalogs. Each product has its own clearly marked card.",
+  "catalogCount": "{{count}} product catalogs",
+  "catalogsEyebrow": "Product range",
+  "chooseCatalog": "Choose a product",
+  "catalogInstruction": "All four catalogs are available on this page. Select a product card to view its PDF.",
+  "selectedCatalog": "Selected catalog",
+  "viewCatalog": "View catalog",
+  "openCatalog": "Open / download catalog",
+  "catalogPdf": "PDF catalog"
 }

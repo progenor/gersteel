@@ -3,5 +3,15 @@
   "spgwn1": "Kerek műanyag rács hálóval",
   "spgwn2": "Kerek műanyag rács hálóval és rugóval",
   "spgwn3": "Műanyag modulok madarak ellen",
-  "spgwn4": "Réz vagy előfestett modulok"
+  "spgwn4": "Réz vagy előfestett modulok",
+  "catalogEyebrow": "Bauhaus zsalurendszer",
+  "catalogIntro": "Válasszon a négy Bauhaus termékkatalógus közül. Minden termék külön kártyáról érhető el.",
+  "catalogCount": "{{count}} termékkatalógus",
+  "catalogsEyebrow": "Termékválaszték",
+  "chooseCatalog": "Válasszon terméket",
+  "catalogInstruction": "Mind a négy katalógus elérhető ezen az oldalon. Válasszon egy termékkártyát a PDF megtekintéséhez.",
+  "selectedCatalog": "Kiválasztott katalógus",
+  "viewCatalog": "Katalógus megtekintése",
+  "openCatalog": "Katalógus megnyitása / letöltése",
+  "catalogPdf": "PDF-katalógus"
 }

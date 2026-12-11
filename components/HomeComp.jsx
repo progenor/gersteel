@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import sty from "../styles/home.module.scss";
 import useTranslation from "next-translate/useTranslation";
 
@@ -87,7 +88,7 @@ function HomeComp() {
           />
           <ProductCard
             title={t("bollards")}
-            img="/assets/images/ballards.png"
+            img="/assets/images/bauhaus_logo.png"
             href="/products/4/bollards"
           />
         </div>
@@ -102,7 +103,7 @@ function ProductCard({ title, img, href, links }) {
   return (
     <article className={sty.productCard}>
       <div className={sty.cardImage}>
-        <img src={img} alt="" />
+        <Image src={img} alt={title} width={480} height={320} />
       </div>
       <div className={sty.cardBody}>
         <h3>{title}</h3>
